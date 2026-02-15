@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>make it happen</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKE IT HAPPEN - Anonymous Q&A</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo" onclick="showPage('home')">MIH</div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#" onclick="showPage('home')">Home</a>
+                    <a href="#" onclick="showPage('login')" id="loginLink">Login</a>
+                    <a href="#" onclick="showPage('register')" id="registerLink">Register</a>
+                    <a href="#" onclick="logout()" id="logoutLink" style="display: none;">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Home Page -->
+            <div id="homePage" class="page active">
+                <div class="hero">
+                    <h1>Ask Me Anything Anonymously</h1>
+                    <p>Create your profile and let people ask you questions anonymously</p>
+                    <button class="btn btn-primary" onclick="showPage('register')">Get Started</button>
+                </div>
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-user-secret"></i>
+                        <h3>100% Anonymous</h3>
+                        <p>Questions are sent anonymously</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>Custom Questions</h3>
+                        <p>Create your own questions</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-share-alt"></i>
+                        <h3>Easy Sharing</h3>
+                        <p>Share your profile link</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="loginPage" class="page">
+                <div class="auth-container">
+                    <h2>Login to Your Account</h2>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        <p class="auth-link">Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Page -->
+            <div id="registerPage" class="page">
+                <div class="auth-container">
+                    <h2>Create Account</h2>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="regUsername">Username</label>
+                            <input type="text" id="regUsername" required minlength="3" placeholder="Choose a username">
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email</label>
+                            <input type="email" id="regEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required minlength="6" placeholder="Create a password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Register</button>
+                        <p class="auth-link">Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page">
+                <div class="dashboard-header">
+                    <h2>Welcome, <span id="dashboardUsername"></span>!</h2>
+                    <p>Your profile link: <span id="profileLink"></span></p>
+                    <button class="btn btn-secondary" onclick="copyProfileLink()">Copy Link</button>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="create-question">
+                        <h3>Create a New Question</h3>
+                        <form id="questionForm" onsubmit="handleCreateQuestion(event)">
+                            <div class="form-group">
+                                <input type="text" id="questionInput" placeholder="Enter your question..." required maxlength="200">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Question</button>
+                        </form>
+                    </div>
+
+                    <div class="questions-section">
+                        <h3>Your Questions</h3>
+                        <div id="questionsList" class="questions-list"></div>
+                    </div>
+
+                    <div class="messages-section">
+                        <h3>Received Messages</h3>
+                        <div id="messagesList" class="messages-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Public User Page -->
+            <div id="userPage" class="page">
+                <div class="user-profile">
+                    <h2 id="publicUsername"></h2>
+                    <p id="publicBio"></p>
+                </div>
+                <div id="publicQuestions" class="public-questions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
